@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+  body { background-color: white; display: flex; justify-content: center; padding: 20px; border-radius: 10px; }
+    .container { background-color: lightgrey; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 300px; }
+  input { padding: 8px; width: 200px; }
+  button { margin-left: 5px; padding: 5px 10px; background-color: red; border-radius: 25px;}
+  li{ margin-bottom: 10px;}
+</style>
+<body>
+    <div class="container">
+        <h1>Todo List</h1>
+        <input type="text" id="input" placeholder="List...">
+        <button onclick="addTodo()">save</button>
+        <ul id="toDolist"></ul>
+    </div>
+</body>
+</html>
+
+<script>
+    let toDolist = [];
+
+function addTodo() {
+    let input = document.querySelector('#input').value.trim();
+
+    toDolist.push(input);
+    document.querySelector('#input').value = ('');
+
+    Todo();
+
+function Todo() {
+    let output = document.querySelector('#toDolist');
+    output.innerHTML = '';
+
+    for (let i = 0; i < toDolist.length; i++) {
+        let li = document.createElement('li');
+        li.innerHTML = `
+            ${i +1 }. ${toDolist[i]} 
+            <button onclick="editTodo(${i})">Edit</button> 
+            <button onclick="deleteTodo(${i})">Delete</button>
+            `;
+        output.appendChild(li);
+    }
+}
+}
+    // let toDolist = []
+
+    //  function list() {
+    //     let input = document.querySelector('#input').value.trim()
+    //     let output = document.querySelector('output')   
+    //     console.log(list);      
+    //     output.innerHTML = `<ul>${list.map(item => `<li>${item}</li>`).join('')}</ul>`
+    //     document.querySelector('#input').value = ''
+
+    //     for (let i = 0; i < toDolist.length; i++) {
+    //     let todo = document.createElement('todo');
+    //     li.innerHTML = `
+    //         ${i + 1}. ${toDolist[i]} 
+    //         <button onclick="editTodo(${i})">Edit</button> 
+    //         <button onclick="deleteTodo(${i})">Delete</button>
+    //     `;
+    //     list.appendChild(todo);
+    // }
+    //  }
+
+</script>
